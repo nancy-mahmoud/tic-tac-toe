@@ -1,0 +1,172 @@
+@import url('https://fonts.googleapis.com/css2?family=Varela+Round&display=swap');
+:root{
+    /*colors*/
+    --CLR-BACKGOUND: #0d1b2a;
+    --CLR-CELL: #2d384b;
+    --CLR-CELL-HOVER: #364257;
+    --CLR-SCORE-BOX: #222c3d;
+    --CLR-FONT: WHITE;
+    --CLR-O: #fca3b7;
+    --CLR-X: #64dfdf;
+    --CLR-RESETBTN-HOVER: rgba(255, 255, 255, 0.762);
+
+    /*shadows*/
+    --SHADOW-CELL: rgba(50, 50, 93, 0.25) 0px 50px 100px -20px, rgba(0, 0, 0, 0.3) 0px 30px 60px -30px, rgba(10, 37, 64, 0.35) 0px -2px 6px 0px inset;
+    --SHADOW-H1: 0 0 10px black;
+
+    /*fonts*/
+    --FF-XO:"Varela Round", sans-serif;
+    --FF-MAIN: 'Segoe UI', sans-serif;
+
+}
+
+
+/*RESET*/
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+}
+
+
+body {
+  font-family: var(--FF-MAIN);
+  background: var(--CLR-BACKGOUND);
+  color: var(--CLR-FONT);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+main{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h1{
+  font-size: 3em;
+  white-space: nowrap;
+  margin-inline: 2rem;
+  text-shadow: var(--SHADOW-H1);
+}
+
+
+h2 {
+  margin: 0.625rem ;
+  font-size: 1.5em;
+}
+
+.scoreboard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 90%;
+  margin-bottom: 1.25rem;
+}
+
+.score-box {
+  background: var(--CLR-CELL);
+  padding: 20px 30px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: var(--SHADOW-CELL);
+
+}
+
+.score-box span {
+  display: block;
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.you{
+    color: var(--CLR-X);
+}
+.bot{
+    color: var(--CLR-O);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 120px);
+  grid-gap: 15px;
+  margin-bottom: 1.25rem;
+}
+
+.cell {
+  font-family: var(--FF-XO);
+  width: 120px;
+  height: 120px;
+  background: var(--CLR-CELL);
+  border-radius: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5em;
+  font-weight: bold;
+  box-shadow: var(--SHADOW-CELL);
+  cursor: pointer;
+  transition: backgound .4s ease-in-out;
+
+}
+.cell:hover{
+  background: var(--CLR-CELL-HOVER);
+}
+
+.cell.o {
+  color: var(--CLR-O);
+}
+
+.cell.x {
+  color: var(--CLR-X);
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+button {
+  padding: 10px 50px;
+  border: none;
+  border-radius: 20px;
+  font-size: 1em;
+  font-weight: 600;
+  font-family:var(--FF-MAIN);
+  color: var(--CLR-BACKGOUND);
+  cursor: pointer;
+  transition: all .4s ease-in-out;
+  box-shadow: var(--SHADOW-CELL);
+}
+
+#resetBtn:hover{
+    background: var(--CLR-RESETBTN-HOVER);
+}
+#resetBtn:active{
+    transform: scale(.8);
+}
+
+
+#resetBtn {
+  background-color: var(--CLR-FONT);
+  color: var(--CLR-BACKGOUND);
+}
+
+
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: repeat(3, 80px);
+    grid-gap: 10px;
+  }
+  .cell {
+    width: 80px;
+    height: 80px;
+    font-size: 40px;
+  }
+}
